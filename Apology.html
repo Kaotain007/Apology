@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Note From Across The Miles</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Tone.js for cinematic sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+    <style>
+        /* Restored Romantic Fonts: Playfair Display for titles, Inter for body */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3f8; /* Very light lavender/pink background */
+            overflow: hidden; /* Prevent scrolling during the initial curtain state */
+        }
+        .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar for aesthetics */
+        .reasons-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .reasons-box::-webkit-scrollbar-thumb {
+            background-color: #e5b4c1; /* Pinkish scrollbar */
+            border-radius: 10px;
+        }
+        
+        /* Custom transition duration for curtains */
+        .duration-2000 {
+            transition-duration: 2000ms;
+        }
+
+        /* Subtle Glow Animation for the Card */
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px rgba(255, 192, 203, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(255, 192, 203, 0.8), 0 0 30px rgba(255, 192, 203, 0.5); }
+            100% { box-shadow: 0 0 10px rgba(255, 192, 203, 0.4); }
+        }
+        .glowing-card {
+            animation: glow 3s infinite alternate;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    
+    <!-- CURTAIN OVERLAY - Fixed to cover the whole screen (Ruby Red Curtains) -->
+    <div id="curtain-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-rose-900">
+        
+        <!-- The actual visible curtains -->
+        <div id="curtain-wrapper" class="absolute inset-0 flex">
+            <!-- Left Curtain: Transition duration set to 2000ms for dramatic effect -->
+            <div id="left-curtain" class="w-1/2 bg-rose-900 transition-all duration-2000 ease-out transform"></div>
+            <!-- Right Curtain: Transition duration set to 2000ms for dramatic effect -->
+            <div id="right-curtain" class="w-1/2 bg-rose-900 transition-all duration-2000 ease-out transform"></div>
+        </div>
+        
+        <!-- Click Button - Centered on top of the closed curtains (Restored Pink/Gold Gradient) -->
+        <button id="start-button" onclick="startGift()" class="
+            z-50 bg-gradient-to-r from-pink-400 to-amber-300 text-rose-900 font-extrabold py-4 px-12 rounded-full 
+            shadow-2xl shadow-pink-500/70 transition duration-500 transform hover:scale-105 
+            hover:animate-pulse text-xl tracking-wider uppercase playfair
+        ">
+            💖 Click to Open Gift 💖
+        </button>
+    </div>
+    <!-- END CURTAIN OVERLAY -->
+
+    <!-- Main Container Card (Pink Themed Styling) -->
+    <div id="main-card" class="w-full max-w-xl bg-white shadow-2xl rounded-3xl p-8 sm:p-12 border-4 border-pink-200 glowing-card transform transition duration-700 opacity-0 hidden">
+
+        <header class="text-center mb-8">
+            <h1 class="playfair text-5xl sm:text-6xl font-bold text-pink-600 mb-2">
+                A Promise of Forever
+            </h1>
+            <p class="text-gray-500 text-lg font-semibold">My Heart, My Future</p>
+        </header>
+        
+        <!-- === VIEW 1: APOLOGY & BUTTON (Slide-out transition) === -->
+        <div id="apology-section-wrapper" class="transition-all duration-700 ease-in-out">
+            
+            <section id="apology-section" class="mb-8">
+                <div class="bg-red-50 p-6 rounded-2xl border border-red-200 shadow-inner">
+                    <p class="text-2xl text-center playfair font-bold text-red-700 mb-4">
+                        I Am Profoundly Sorry.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-center text-base">
+                        M janta hu hamare beech bht kuch hua pr is wwt baat m sirf apni karunga kia hua kiu hua ya maine kiu kra ye nhi kahunga ye meri apology to Adeeba m janta hu maine bht se alfaz bht ziyada bure istemal kre tumhare liye aur m bht sharminda hu tumhe bhi meri zaroorat thi aur apni pareshani ki wjh se m ye dekh nhi ska please mujhe maaf krdo jo maine kra uske liye tumhare ek ek ansu k liye tumhari taqleefo k liye jo tum bar bar mera naam le rhi thi uske liye please Adeeba meri jaan mujhe maaf krdo i am sorry adeeba.
+                    </p>
+                    <p class="text-gray-800 leading-relaxed text-center mt-4 font-semibold italic playfair text-lg">
+                        This gift is a small token of my love, a sacred promise that our beautiful story is always worth fighting for, building, and cherishing.
+                    </p>
+                </div>
+            </section>
+
+            <!-- The Interactive Button to Reveal Future Plans (Pink/Rose style) -->
+            <div class="text-center my-6">
+                <button id="reveal-button" onclick="revealContent()" class="
+                    bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-full 
+                    shadow-xl shadow-pink-400/50 transition duration-300 transform 
+                    hover:scale-105 focus:outline-none focus:ring-4 focus:ring-pink-300
+                    text-lg uppercase tracking-wider
+                ">
+                    A New Chapter Awaits: Click Here
+                </button>
+            </div>
+        </div>
+        <!-- === END VIEW 1 === -->
+
+        <!-- === VIEW 2: FUTURE COMMITMENTS (Slide-in transition) === -->
+        <div id="love-reasons-wrapper" class="hidden opacity-0 transition-all duration-700 ease-in-out transform translate-y-16">
+            <section id="love-reasons" class="mt-8">
+                <h2 class="text-center text-3xl playfair font-bold text-pink-700 mb-6 border-b pb-3 border-pink-200">
+                    The Future I Promise You
+                </h2>
+                
+                <div class="reasons-box space-y-4 max-h-64 overflow-y-auto pr-3">
+                    
+                    <!-- Commitment 1: Unwavering Partnership (Handshake/Bond) -->
+                    <div class="flex items-start bg-pink-50 p-3 rounded-xl border border-pink-100 shadow-md">
+                        <svg class="w-8 h-8 text-rose-500 flex-shrink-0 mt-1 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3v-1m3-4a3 3 0 003 3h2a3 3 0 003-3m-6 0h6"></path></svg>
+                        <div>
+                            <p class="font-semibold text-rose-700">The Foundation of Trust</p>
+                            <p class="text-gray-700 text-sm">Adeeba m tumhari har baat pr yaqeen krta hu jo bhi tum mujhse kehti ho fir frq nhi pdhta halat kaise hain bs itna hota hai ki m apna haal tumse bayan krna chahta hu iska mtlb ye nhi m tumhare upar yaqeen nhi krta jaise tum mujhpe yaqeen krti ho aur in sha allah m us yaqeen ko kbhi nhi todunga aur na tumhare upar yaqeen krna chorunga I love you Adeeba I trust u so much.</p>
+                        </div>
+                    </div>
+
+                    <!-- Commitment 2: Emotional Sanctuary (Home/Safety) -->
+                    <div class="flex items-start bg-pink-50 p-3 rounded-xl border border-pink-100 shadow-md">
+                        <svg class="w-8 h-8 text-rose-500 flex-shrink-0 mt-1 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"></path></svg>
+                        <div>
+                            <p class="font-semibold text-rose-700">Your Safe Haven</p>
+                            <p class="text-gray-700 text-sm">Adeeba m har wo koshish krunga jisse tumhare liye ek piyara sa ghr taiyyar kr sku jisme tum sukoon se rho jisme hum sukoon se rhein tumhari har zarurat puri ho tumhare har sahuliyat dastiyab ho aisa ghr tumhare liye banana chahta hu tumhe unconditionally love kru tumhe sunu tumhe dekhta rhu bs khush rho tum us ghr m.</p>
+                        </div>
+                    </div>
+
+                    <!-- Commitment 3: Lifelong Support (Star/Growth) -->
+                    <div class="flex items-start bg-pink-50 p-3 rounded-xl border border-pink-100 shadow-md">
+                        <svg class="w-8 h-8 text-rose-500 flex-shrink-0 mt-1 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        <div>
+                            <p class="font-semibold text-rose-700">Celebrating Your Dreams</p>
+                            <p class="text-gray-700 text-sm">M tumhari har khushi m khush hona chahta hu tumhari har achievement m tumhara sathd ena chahta hu tumhe khush dekhna chahta hu m chahta hu tum har wo cheez hasil kro jiske liye tumbe itni mehnat kri hai aur kr rhi ho aisa nhi h m khush nhi hota bs halat ka mara hu m to pr m hamesha khush hota hu tumhari har achievenent pr tumhe sb hasil krte hue dekhna chahta hu aur yhi dua krta hu tumhe har wo cheez mile jiski tumne chahat ki.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Commitment 4: Making the Distance Temporary (Calendar/Future) -->
+                    <div class="flex items-start bg-pink-50 p-3 rounded-xl border border-pink-100 shadow-md">
+                        <svg class="w-8 h-8 text-rose-500 flex-shrink-0 mt-1 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <div>
+                            <p class="font-semibold text-rose-700">Our Shared Timeline</p>
+                            <p class="text-gray-700 text-sm">M bs hamesha hamare aane wale kal k bare m sochta hu ki kab hamara ye faasla khtm ho aur kab hame wo subah naseeb ho ki hamari aankh khuke aur hum ek dusre ko apne samne dekhein aur m tumhare forehead pe kiss kru aur kahu uthjao ye koi khwab nhi hai haqeeqat hai m bs har din yhi sochta hu aur har guzarta din mujhe hamare kam hote faaslo k aur qareeb kar deta hai.</p>
+                        </div>
+                    </div>
+
+                    <!-- Commitment 5: Ending Every Day Right (Moon/Night) -->
+                    <div class="flex items-start bg-pink-50 p-3 rounded-xl border border-pink-100 shadow-md">
+                        <svg class="w-8 h-8 text-rose-500 flex-shrink-0 mt-1 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        <div>
+                            <p class="font-semibold text-rose-700">Never Ending on a Down Note</p>
+                            <p class="text-gray-700 text-sm">Hum dono kitne bhi ladhe ek dusre se jhagda krein lekin hamesha sath rhenge hamare darmiyan sirf hamari kohabbat hogi aur dekhna in sha allah jb hum mil jayenge tb hum hasenge ki in baato pe kitna ldhte the hum sachme wo baate to kuch bhi nhi thi aur bs ek dusre se mohabbat aur mohabbat ka izhar krte rhenge.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-6">
+                        <p class="font-bold text-xl playfair text-rose-700">
+                            This is the life I dream of. Let's make up and start building it, together.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+        <!-- === END VIEW 2 === -->
+        
+        <!-- Call to Action (Outside the views, remains visible) -->
+        <footer id="call-to-action" class="text-center mt-8 pt-4 border-t border-gray-100">
+            <p class="text-gray-500 italic">— Your Boy</p>
+            <p class="text-xl font-bold playfair text-pink-700 mt-2">I am waiting for your call.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Function to generate a simple, romantic chime sound using Tone.js
+        function playChime() {
+            try {
+                // Tone.js requires an active AudioContext
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+
+                // A simple, bright synth for a dramatic chime
+                const synth = new Tone.Synth({
+                    oscillator: {
+                        type: "fmsine",
+                        modulationType: "square",
+                        harmonicity: 0.5,
+                        modulationIndex: 3,
+                    },
+                    envelope: {
+                        attack: 0.05,
+                        decay: 0.8,
+                        sustain: 0.1,
+                        release: 1,
+                    }
+                }).toDestination();
+                
+                // Play a romantic chord (C4, E4, G4) 
+                // FIX: Changed array of notes ["C4", "E4", "G4"] to a space-separated string "C4 E4 G4"
+                // This resolves the setValueAtTime error for this Tone.js version.
+                synth.triggerAttackRelease("C4 E4 G4", "1s");
+            } catch (e) {
+                console.error("Tone.js failed to start audio context:", e);
+            }
+        }
+        
+        // === START GIFT LOGIC (Runs on Initial Button Click) ===
+        function startGift() {
+            const leftCurtain = document.getElementById('left-curtain');
+            const rightCurtain = document.getElementById('right-curtain');
+            const mainCard = document.getElementById('main-card');
+            const startButton = document.getElementById('start-button');
+            const overlay = document.getElementById('curtain-overlay');
+            
+            // Play the chime effect on curtain opening
+            playChime();
+
+            // 1. Hide the start button smoothly
+            startButton.classList.add('opacity-0');
+            startButton.style.pointerEvents = 'none'; 
+            
+            // 2. Wait for the button to fade out, then open curtains
+            setTimeout(() => {
+                // 3. Start opening the curtains
+                leftCurtain.classList.add('-translate-x-full');
+                rightCurtain.classList.add('translate-x-full');
+
+                // 4. Wait for curtains to mostly open
+                setTimeout(() => {
+                    
+                    // Show the main card and fade it in
+                    mainCard.classList.remove('hidden');
+                    mainCard.style.transition = 'opacity 1000ms ease-in';
+                    mainCard.style.opacity = '1';
+                    
+                    // 5. Fade out and remove the overlay completely
+                    overlay.style.opacity = '0';
+                    overlay.style.transition = 'opacity 500ms';
+                    
+                    setTimeout(() => {
+                        overlay.remove();
+                        document.body.style.overflow = 'auto'; // Re-enable scrolling
+                    }, 500); 
+
+                }, 1500); // 1500ms wait before card fade-in
+
+            }, 300); // 300ms pause to let the button hide/fade
+
+        };
+
+
+        // === "NEXT PAGE" REVEAL LOGIC (Runs on Second Button Click) ===
+        function revealContent() {
+            const apologyWrapper = document.getElementById('apology-section-wrapper');
+            const futurePlansWrapper = document.getElementById('love-reasons-wrapper');
+            const revealButton = document.getElementById('reveal-button');
+
+            // 1. Hide the button (it is part of the apologyWrapper, but we hide it for cleanup)
+            revealButton.classList.add('hidden');
+
+            // 2. Start the "slide out and fade" transition for the apology content
+            apologyWrapper.classList.add('-translate-y-16', 'opacity-0');
+
+            // 3. After the apology has slid out (700ms), start the "slide in" for the next view
+            setTimeout(() => {
+                // Hide the apology section wrapper fully
+                apologyWrapper.classList.add('hidden');
+                
+                // Show the future plans wrapper (removing 'hidden')
+                futurePlansWrapper.classList.remove('hidden');
+
+                // Force a reflow for the transition to work correctly
+                void futurePlansWrapper.offsetHeight; 
+
+                // 4. Slide the future plans content into position (remove translate-y-16) and fade it in
+                futurePlansWrapper.classList.remove('translate-y-16');
+                futurePlansWrapper.classList.add('opacity-100');
+
+                // Scroll the new content into view for mobile users
+                futurePlansWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            }, 700); // Wait 700ms (matching the slide-out duration)
+        }
+    </script>
+
+</body>
+</html>
